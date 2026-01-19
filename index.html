@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan 99 - আপনার বিশ্বস্ত লোন পার্টনার</title>
+    <style>
+        :root { --primary: #1e3a8a; --accent: #f59e0b; --bg: #f8fafc; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); margin: 0; padding: 0; color: #1f2937; }
+        header { background: var(--primary); color: white; padding: 30px 15px; text-align: center; border-bottom: 5px solid var(--accent); }
+        .hero { margin: 20px; padding: 20px; background: white; border-radius: 15px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+        .loan-form { max-width: 500px; margin: 0 auto; background: white; padding: 25px; border-radius: 15px; }
+        h2 { color: var(--primary); font-size: 24px; }
+        .input-group { text-align: left; margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; }
+        input, select { width: 100%; padding: 12px; border: 1.5px solid #d1d5db; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        input:focus { border-color: var(--primary); outline: none; }
+        .result-box { background: #fef3c7; border: 1px dashed #f59e0b; padding: 15px; border-radius: 8px; margin: 20px 0; font-weight: bold; color: #92400e; }
+        .payment-info { background: #ecfdf5; border: 1px solid #10b981; padding: 15px; border-radius: 8px; margin-bottom: 20px; }
+        .btn-submit { background: #059669; color: white; border: none; padding: 15px; width: 100%; font-size: 18px; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-submit:hover { background: #047857; }
+        footer { background: #1f2937; color: #9ca3af; padding: 20px; text-align: center; font-size: 14px; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>লোন ৯৯ (Loan 99)</h1>
+    <p>সহজ শর্তে বিকাশ, নগদ ও রকেটে লোন নিন</p>
+</header>
+
+<div class="hero">
+    <h2>স্বাগতম পপস!</h2>
+    <p>আমরা দিচ্ছি লাখে মাত্র ২০০০ টাকা জামানতে দ্রুত লোন সুবিধা। আপনার প্রয়োজনীয় তথ্য দিয়ে এখনই আবেদন করুন।</p>
+</div>
+
+<div class="loan-form">
+    <div class="input-group">
+        <label>আপনার পূর্ণ নাম:</label>
+        <input type="text" id="userName" placeholder="নাম লিখুন">
+    </div>
+
+    <div class="input-group">
+        <label>মোবাইল নম্বর (বিকাশ/নগদ):</label>
+        <input type="tel" id="userPhone" placeholder="০১৭XXXXXXXX">
+    </div>
+
+    <div class="input-group">
+        <label>লোনের পরিমাণ (টাকা):</label>
+        <input type="number" id="loanAmount" placeholder="উদা: ১০০০০০" oninput="updateFee()">
+    </div>
+
+    <div class="result-box" id="feeDisplay">
+        জামানত ফি: ০ টাকা
+    </div>
+
+    <div class="payment-info">
+        <p style="margin-top: 0;"><strong>টাকা পাঠানোর নিয়ম:</strong></p>
+        <p>নিচের নম্বরে জামানত ফি সেন্ড মানি করুন:</p>
+        <p style="font-size: 20px; color: #059669;"><strong>০১৯২১-৭৯০৭৯২</strong></p>
+        <div class="input-group">
+            <label>ট্রানজেকশন আইডি (TrxID):</label>
+            <input type="text" id="trxId" placeholder="যেমন: 8N2K9L0P">
+        </div>
+    </div>
+
+    <button class="btn-submit" onclick="submitForm()">আবেদন জমা দিন</button>
+</div>
+
+<footer>
+    &copy; ২০২৬ লোন ৯৯ | আপনার বিশ্বস্ত আর্থিক সহযোগী
+</footer>
+
+<script>
+    function updateFee() {
+        let amount = document.getElementById('loanAmount').value;
+        let fee = (amount / 100000) * 2000;
+        document.getElementById('feeDisplay').innerText = "জামানত ফি: " + (fee > 0 ? fee.toLocaleString() : 0) + " টাকা";
+    }
+
+    function submitForm() {
+        let name = document.getElementById('userName').value;
+        let amount = document.getElementById('loanAmount').value;
+        let trx = document.getElementById('trxId').value;
+
+        if(name && amount && trx) {
+            alert("অভিনন্দন " + name + "!\nআপনার " + amount + " টাকার লোনের আবেদনটি সফলভাবে জমা হয়েছে।");
+        } else {
+            alert("
